@@ -76,8 +76,8 @@ function AuthProvider({ children }) {
   const handleLogInWithGoogle = async (userName) => {
     checking();
     const user = await googleSignUpAndLogIn();
-    validateAuth(user?.uid, user?.email, userName);
-    return user.email;
+    validateAuth(user?.uid, user?.email, userName || user?.displayName);
+    return user?.email;
   };
 
   const handleLogInWithEmail = async (email, password, userName) => {

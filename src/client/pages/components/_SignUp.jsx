@@ -20,17 +20,12 @@ export function SignUp() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const addUserInfo = async (
-    currUser,
-    currEmail,
-    currPassword,
-  ) => {
+  const addUserInfo = async (currUser, currEmail) => {
     try {
       const docRef = doc(db, 'users', currEmail);
       await setDoc(docRef, {
         userName: currUser,
         email: currEmail,
-        password: currPassword,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -41,7 +36,7 @@ export function SignUp() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    addUserInfo(user, email, password);
+    addUserInfo(user, email);
     handleSignUpWithEmail(email, password, user);
   };
 

@@ -2,6 +2,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   onAuthStateChanged,
+  signOut,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from 'firebase/auth';
@@ -67,7 +68,7 @@ export const authStateChange = (setSession, currEmail) => {
 
 export const emailLogOut = async () => {
   try {
-    return await FirebaseAuth.signOut;
+    return await signOut(FirebaseAuth);
   } catch (err) {
     return console.error(err);
   }

@@ -52,12 +52,7 @@ export function LogIn({ messages, setMessages }) {
   };
 
   const handleGoogleLogIn = () => {
-    getUserInfo()
-      .then(({ userName }) => {
-        handleLogInWithGoogle(userName)
-          .then(() => {})
-          .catch((err) => console.error(err));
-      })
+    handleLogInWithGoogle()
       .catch((err) => console.error(err));
   };
 

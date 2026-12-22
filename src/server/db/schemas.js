@@ -1,6 +1,5 @@
 const usersSchema = {
   username: 'string',
-  password: 'string',
   email: 'string',
   role: 'string',
   createdAt: 'timestamp',
